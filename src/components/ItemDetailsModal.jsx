@@ -44,13 +44,13 @@ export default function ItemDetailsModal({ item, isAdmin, onClose, onChanged }) 
     setBusy(false)
     if (error) return setError(error.message)
     if (!data?.length) return setError('Could not remove this item.')
-    onChanged()
+    onChanged('removed')
   }
 
   if (mode === 'claim') {
     return (
       <Modal title={`Claim: ${item.item_name}`} onClose={onClose}>
-        <ClaimForm item={item} onCancel={() => setMode('view')} onDone={onChanged} />
+        <ClaimForm item={item} onCancel={() => setMode('view')} onDone={() => onChanged('claimed')} />
       </Modal>
     )
   }

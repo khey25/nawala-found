@@ -101,21 +101,23 @@ function Hero() {
       />
       <div className="absolute inset-0 bg-black/35" />
       <div ref={textRef} className="relative px-6 text-center text-white will-change-transform">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/80 sm:text-sm">
+        {/* Entrance: the three lines fade up one after another */}
+        <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.3em] text-white/80 sm:text-sm" style={{ animationDelay: '150ms' }}>
           Nawala'tFound · School Lost and Found
         </p>
-        <h1 className="mt-4 text-4xl font-extrabold uppercase leading-[1.05] tracking-tight drop-shadow sm:text-6xl">
+        <h1 className="mt-4 animate-fade-up text-4xl font-extrabold uppercase leading-[1.05] tracking-tight drop-shadow sm:text-6xl" style={{ animationDelay: '300ms', animationDuration: '0.8s' }}>
           Welcome to
           <br />
           Schule Lauterbrunnen
         </h1>
-        <p className="mx-auto mt-5 max-w-md text-white/85">
+        <p className="mx-auto mt-5 max-w-md animate-fade-up text-white/85" style={{ animationDelay: '550ms' }}>
           Lost something at school? See what has been handed in to our offices.
         </p>
       </div>
       <button
         onClick={scrollToBoard}
-        className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-xs font-medium text-white/85 hover:text-white"
+        className="absolute bottom-6 left-1/2 flex -translate-x-1/2 animate-fade-in flex-col items-center gap-1 text-xs font-medium text-white/85 hover:text-white"
+        style={{ animationDelay: '1000ms', animationDuration: '0.8s' }}
       >
         Scroll down
         <ChevronDownIcon className="h-5 w-5 animate-bounce" />
@@ -136,22 +138,35 @@ export default function HomePage() {
     <>
       <Hero />
       <section id="board" className="mx-auto max-w-6xl scroll-mt-14 px-4 pb-36 pt-12">
-        <div role="tablist" aria-label="Item lists" className="flex justify-center gap-3">
-          {TABS.map((t) => (
-            <button
-              key={t.value}
-              role="tab"
-              aria-selected={tab === t.value}
-              onClick={() => choose(t.value)}
-              className={`rounded-full px-7 py-2.5 text-sm font-bold uppercase tracking-wide transition sm:px-10 ${
-                tab === t.value
-                  ? 'bg-pine-700 text-white shadow-sm'
-                  : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
+        {/* Tabs: the green highlight slides between the two pills */}
+        <div className="relative mx-auto w-fit">
+          {/* grey pill backgrounds */}
+          <div aria-hidden="true" className="absolute inset-0 grid grid-cols-2 gap-3">
+            <span className="rounded-full bg-stone-200" />
+            <span className="rounded-full bg-stone-200" />
+          </div>
+          {/* sliding green highlight */}
+          <span
+            aria-hidden="true"
+            className={`absolute inset-y-0 left-0 w-[calc(50%-0.375rem)] rounded-full bg-pine-700 shadow-sm transition-transform duration-300 ease-out ${
+              tab === 'claimed' ? 'translate-x-[calc(100%+0.75rem)]' : 'translate-x-0'
+            }`}
+          />
+          <div role="tablist" aria-label="Item lists" className="relative grid grid-cols-2 gap-3">
+            {TABS.map((t) => (
+              <button
+                key={t.value}
+                role="tab"
+                aria-selected={tab === t.value}
+                onClick={() => choose(t.value)}
+                className={`min-w-[9rem] rounded-full px-7 py-2.5 text-sm font-bold uppercase tracking-wide transition-colors duration-300 sm:min-w-[11rem] sm:px-10 ${
+                  tab === t.value ? 'text-white' : 'text-stone-700 hover:text-stone-950'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
         </div>
         <ItemsSection key={tab} status={tab} />
       </section>

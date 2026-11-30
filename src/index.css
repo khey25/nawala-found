@@ -16,8 +16,69 @@
   --color-pine-800: #264335;
   --color-pine-900: #20382d;
   --color-pine-950: #11201a;
+
+  /* Animations (used as animate-fade-up, animate-scale-in, ...) */
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-fade-in: fade-in 0.4s ease-out backwards;
+  --animate-scale-in: scale-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-slide-in-left: slide-in-left 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-slide-up: slide-up 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-wiggle: wiggle 0.5s ease-in-out;
+  --animate-toast-out: toast-out 0.3s ease-in forwards;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-in-left {
+    from { transform: translateX(-100%); }
+    to { transform: none; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(100%); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    50% { transform: rotate(8deg); }
+    75% { transform: rotate(-4deg); }
+  }
+  @keyframes toast-out {
+    to { opacity: 0; transform: translateY(12px); }
+  }
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Placeholder cards while items load */
+.skeleton {
+  background: linear-gradient(90deg, var(--color-stone-200) 25%, var(--color-stone-300) 50%, var(--color-stone-200) 75%);
+  background-size: 200% 100%;
+}
+
+/* Respect the "reduce motion" setting: everything appears instantly */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
 }

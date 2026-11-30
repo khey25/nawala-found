@@ -10,9 +10,15 @@ import FilterBar from './FilterBar'
 import { BulkBar, BulkConfirmModal } from './BulkDelete'
 import { FabStack, Fab } from './Fab'
 import { PlusIcon, TrashIcon } from './Icons'
+import { SkeletonGrid } from './Skeleton'
+import { useToast } from './Toast'
 import { useBulkSelect } from '../hooks/useBulkSelect'
 import { OFFICES } from '../lib/offices'
 import { DEFAULT_FILTERS, applyFilters, isFiltering, withOffice } from '../lib/filters'
+
+// Short confirmation messages
+const deletedMessage = (n) => `${n} item${n === 1 ? '' : 's'} deleted`
+const CHANGE_MESSAGES = { claimed: 'Item claimed', removed: 'Item removed' }
 
 const COPY = {
   surrendered: {
@@ -42,6 +48,7 @@ export default function ItemsSection({ status }) {
   const [adding, setAdding] = useState(false)
   const [showLocked, setShowLocked] = useState(false)
   const [filters, setFilters] = useState(DEFAULT_FILTERS)
+  const toast = useToast()
 
   const load = useCallback(async () => {
     setError('')
@@ -84,14 +91,18 @@ export default function ItemsSection({ status }) {
   const officeOptions = isAdmin
     ? [...new Set([...OFFICES, ...items.map((i) => i.office).filter(Boolean)])]
     : null
-  const bulk = useBulkSelect(visible, load)
+  const bulk = useBulkSelect(visible, (n) => {
+    toast(deletedMessage(n))
+    load()
+  })
 
   function handleOpen(item) {
     if (!userId) return setShowLocked(true)
     setSelected(item)
   }
 
-  function handleChanged() {
+  function handleChanged(what) {
+    if (CHANGE_MESSAGES[what]) toast(CHANGE_MESSAGES[what])
     setSelected(null)
     setAdding(false)
     load()
@@ -114,16 +125,17 @@ export default function ItemsSection({ status }) {
       {error && <p className="mt-6 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
 
       {loading ? (
-        <p className="mt-10 text-center text-stone-500">Loading…</p>
+        <SkeletonGrid count={userId ? 6 : 5} />
       ) : visible.length === 0 ? (
         <p className="mt-6 rounded-2xl border border-dashed border-stone-300 p-8 text-center text-sm text-stone-500">
           {isFiltering(filters) ? 'No items match your search or filters.' : copy.empty}
         </p>
       ) : (
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((item) => (
+          {visible.map((item, index) => (
             <ItemCard
               key={item.id}
+              index={index}
               item={item}
               label={copy.label}
               locked={!userId}
@@ -136,7 +148,7 @@ export default function ItemsSection({ status }) {
       )}
 
       {!userId && !loading && (
-        <div className="mx-auto mt-10 max-w-xl rounded-2xl bg-pine-50 p-6 text-center">
+        <div className="mx-auto mt-10 max-w-xl animate-fade-up rounded-2xl bg-pine-50 p-6 text-center" style={{ animationDelay: '300ms' }}>
           <p className="font-semibold text-pine-900">You're seeing the 5 most recent items only.</p>
           <p className="mt-1 text-sm text-pine-800">
             Sign up with your school email to see every item and open its details.
@@ -157,12 +169,12 @@ export default function ItemsSection({ status }) {
         <FabStack>
           {visible.length > 0 && (
             <Fab label="Bulk delete" onClick={bulk.start}>
-              <TrashIcon className="h-6 w-6" />
+              <TrashIcon className="h-6 w-6 group-hover:animate-wiggle" />
             </Fab>
           )}
           {!isClaimed && (
             <Fab label="Add surrendered item" tone="pine" onClick={() => setAdding(true)}>
-              <PlusIcon className="h-6 w-6" />
+              <PlusIcon className="h-6 w-6 transition-transform duration-300 group-hover:rotate-90" />
             </Fab>
           )}
         </FabStack>
@@ -214,7 +226,15 @@ export default function ItemsSection({ status }) {
         />
       )}
 
-      {adding && <AddItemModal onClose={() => setAdding(false)} onSaved={handleChanged} />}
+      {adding && (
+        <AddItemModal
+          onClose={() => setAdding(false)}
+          onSaved={() => {
+            toast('Item added')
+            handleChanged()
+          }}
+        />
+      )}
     </div>
   )
 }

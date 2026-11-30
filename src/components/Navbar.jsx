@@ -77,8 +77,8 @@ export default function Navbar() {
 
       {isAdmin && open && (
         <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Admin menu">
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-white shadow-xl">
+          <div className="absolute inset-0 animate-fade-in bg-black/40 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] animate-slide-in-left flex-col bg-white shadow-xl">
             <div className="flex h-14 items-center justify-between border-b border-stone-200 px-4">
               <span className="font-bold tracking-tight">Nawala'tFound</span>
               <button onClick={() => setOpen(false)} aria-label="Close menu" className="rounded-full p-2 text-stone-500 hover:bg-stone-100">

@@ -5,9 +5,11 @@ import AuditLogs from './pages/AuditLogs'
 import ArchivedPage from './pages/ArchivedPage'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
+import { ToastProvider } from './components/Toast'
 
 export default function App() {
   return (
+    <ToastProvider>
     <div className="min-h-screen bg-white font-sans text-stone-800 antialiased">
       <Navbar />
       <main>
@@ -24,5 +26,6 @@ export default function App() {
         </Routes>
       </main>
     </div>
+    </ToastProvider>
   )
 }

@@ -7,6 +7,8 @@ import ItemDetailsModal from '../components/ItemDetailsModal'
 import { BulkBar, BulkConfirmModal } from '../components/BulkDelete'
 import { FabStack, Fab } from '../components/Fab'
 import { TrashIcon } from '../components/Icons'
+import { SkeletonGrid } from '../components/Skeleton'
+import { useToast } from '../components/Toast'
 import PageHeader from '../components/PageHeader'
 import { useBulkSelect } from '../hooks/useBulkSelect'
 import FilterBar from '../components/FilterBar'
@@ -29,6 +31,7 @@ export default function ArchivedPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [selected, setSelected] = useState(null)
+  const toast = useToast()
 
   const load = useCallback(async () => {
     // Make sure anything past 30 days is archived before we list
@@ -57,7 +60,10 @@ export default function ArchivedPage() {
   // Archived items are sorted by the day they were archived
   const visible = applyFilters(byPage, filters, 'archived_at')
   const officeOptions = [...new Set([...OFFICES, ...items.map((i) => i.office).filter(Boolean)])]
-  const bulk = useBulkSelect(visible, load)
+  const bulk = useBulkSelect(visible, (n) => {
+    toast(`${n} item${n === 1 ? '' : 's'} deleted`)
+    load()
+  })
 
   // Access control: admins only
   if (authLoading) return <p className="p-8 text-stone-500">Loading…</p>
@@ -108,16 +114,17 @@ export default function ArchivedPage() {
       {error && <p className="mt-6 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
 
       {loading ? (
-        <p className="mt-10 text-center text-stone-500">Loading…</p>
+        <SkeletonGrid />
       ) : visible.length === 0 ? (
         <p className="mt-6 rounded-2xl border border-dashed border-stone-300 p-8 text-center text-sm text-stone-500">
           {isFiltering(filters) ? 'No items match your search or filters.' : 'Nothing archived yet.'}
         </p>
       ) : (
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((item) => (
+          {visible.map((item, index) => (
             <ItemCard
               key={item.id}
+              index={index}
               item={item}
               label="Archived"
               when={item.archived_at}
@@ -133,7 +140,7 @@ export default function ArchivedPage() {
       {!bulk.active && visible.length > 0 && (
         <FabStack>
           <Fab label="Bulk delete" onClick={bulk.start}>
-            <TrashIcon className="h-6 w-6" />
+            <TrashIcon className="h-6 w-6 group-hover:animate-wiggle" />
           </Fab>
         </FabStack>
       )}
@@ -143,7 +150,11 @@ export default function ArchivedPage() {
           item={selected}
           isAdmin={isAdmin}
           onClose={() => setSelected(null)}
-          onChanged={() => setSelected(null)}
+          onChanged={(what) => {
+            if (what === 'removed') toast('Item removed')
+            setSelected(null)
+            load()
+          }}
         />
       )}
 

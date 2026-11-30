@@ -4,7 +4,7 @@ import Modal from './Modal'
 export function BulkBar({ count, total, onSelectAll, onClear, onCancel, onDelete }) {
   const allSelected = total > 0 && count === total
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 p-4">
+    <div className="fixed inset-x-0 bottom-0 z-40 animate-slide-up p-4">
       <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 rounded-2xl bg-stone-900 px-5 py-3 text-white shadow-xl">
         <p className="text-sm">
           <b>{count}</b> selected <span className="text-stone-400">· tap cards to select</span>

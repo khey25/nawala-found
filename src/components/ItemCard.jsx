@@ -1,15 +1,17 @@
 import { formatDateTime } from '../lib/format'
 import { LockIcon } from './Icons'
 
-export default function ItemCard({ item, label, when, note, locked, selectMode, selected, onClick }) {
+export default function ItemCard({ item, label, when, note, locked, selectMode, selected, onClick, index = 0 }) {
   return (
     <button
       onClick={onClick}
       aria-pressed={selectMode ? Boolean(selected) : undefined}
-      className={`relative flex min-h-[6.5rem] flex-col justify-between rounded-2xl p-4 text-left transition ${
+      // cards rise in one after another (capped so long lists don't wait)
+      style={{ animationDelay: `${Math.min(index, 12) * 45}ms` }}
+      className={`relative flex min-h-[6.5rem] animate-fade-up flex-col justify-between rounded-2xl p-4 text-left transition duration-200 ${
         selected
           ? 'bg-red-50 ring-2 ring-red-500'
-          : 'bg-stone-100 hover:bg-white hover:shadow-md hover:ring-1 hover:ring-stone-200'
+          : 'bg-stone-100 hover:-translate-y-0.5 hover:bg-white hover:shadow-lg hover:ring-1 hover:ring-stone-200'
       }`}
     >
       {selectMode && (

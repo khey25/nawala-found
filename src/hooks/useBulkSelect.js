@@ -42,13 +42,14 @@ export function useBulkSelect(visibleItems, onDeleted) {
 
   async function deleteSelected() {
     if (selectedIds.length === 0) return
+    const count = selectedIds.length
     setBusy(true)
     setError('')
     const { error } = await supabase.rpc('bulk_delete_items', { p_ids: selectedIds })
     setBusy(false)
     if (error) return setError(error.message)
     cancel()
-    onDeleted()
+    onDeleted(count)
   }
 
   return {

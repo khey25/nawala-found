@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { ACTION_FILTERS, describeAction } from '../lib/auditLabels'
 import PageHeader from '../components/PageHeader'
+import { SkeletonRows } from '../components/Skeleton'
 
 const PAGE_SIZE = 50
 
@@ -80,7 +81,7 @@ export default function AuditLogs() {
 
       {error && <p className="mt-6 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
 
-      <div className="mt-6 overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+      <div className="mt-6 animate-fade-up overflow-x-auto rounded-2xl border border-stone-200 bg-white">
         <table className="w-full min-w-[720px] text-left text-sm">
           <thead>
             <tr className="bg-stone-100 text-xs uppercase tracking-wide text-stone-500">
@@ -93,7 +94,7 @@ export default function AuditLogs() {
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={5} className="px-4 py-6 text-stone-500">Loading…</td></tr>
+              <SkeletonRows />
             ) : logs.length === 0 ? (
               <tr><td colSpan={5} className="px-4 py-6 text-stone-500">No log entries found.</td></tr>
             ) : (

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 // Title block for the admin pages (Archived, Audit Logs)
 export default function PageHeader({ title, subtitle, children }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="flex animate-fade-up flex-wrap items-end justify-between gap-4">
       <div>
         <Link to="/" className="text-sm font-medium text-pine-700 hover:underline">
           ← Back to the board
