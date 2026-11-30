@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* Nawala'tFound theme: soft alpine green ("pine") + Tailwind's warm grey ("stone") */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-pine-50: #f2f7f4;
+  --color-pine-100: #e0ece4;
+  --color-pine-200: #c2d9ca;
+  --color-pine-300: #98bfa6;
+  --color-pine-400: #6a9e7f;
+  --color-pine-500: #4a8163;
+  --color-pine-600: #38674e;
+  --color-pine-700: #2e5340;
+  --color-pine-800: #264335;
+  --color-pine-900: #20382d;
+  --color-pine-950: #11201a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
